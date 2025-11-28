@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الى لين</title>
+<style>
+    /* إعدادات عامة */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ffecd2, #fcb69f);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* تصميم النص */
+    p {
+        max-width: 600px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.85);
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        font-size: 1.2rem;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    /* الزر */
+    button {
+        margin-top: 30px;
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 15px;
+        background: linear-gradient(45deg, #ff6a00, #ee0979);
+        color: white;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+
+    /* القصاصات */
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        top: 0;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0;
+        border-radius: 50%;
+        animation: fall 3s forwards;
+    }
+
+    @keyframes fall {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div>
+    <p>
+        الى الكريمه بنت الكرام "مولاتي" او اختي لين علي الوادعي وصلتني حوالة بقدر 20 ريال سعودي وددت ان اشكرك و ان اقدم هذا الموقع و انشرة في الانترنت تكريما لكِ , تكريم سيخلد طالما استمر ودوده ,شكرا
+    </p>
+    <div style="text-align:center;">
+        <button onclick="alert('خلي امي ترسل لي رقم البقاله ');">مهممم</button>
+    </div>
+</div>
+
+<script>
+    function createConfetti() {
+        const confettiColors = ['#FF6B6B','#FFD93D','#6BCB77','#4D96FF','#FF6FFF','#FF9F1C'];
+        for (let i = 0; i < 30; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.width = Math.random() * 12 + 8 + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(confetti);
+
+            // إزالة القصاصة بعد انتهاء الحركة
+            confetti.addEventListener('animationend', () => confetti.remove());
+        }
+    }
+
+    // إنشاء القصاصات بشكل مستمر كل 2 ثانية
+    setInterval(createConfetti, 2000);
+</script>
+
+</body>
+</html>
